@@ -18,3 +18,8 @@ variable "tfe_agent_pool" {
   type        = string
   description = "Terraform Cloud Agent pool id"
 }
+variable "tfe_token" {
+  type        = string
+  description = "Terraform token used by the tfe provider."
+  sensitive   = true
+}
