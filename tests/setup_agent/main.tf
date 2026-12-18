@@ -4,7 +4,13 @@
 # to build your own root module that invokes this module
 #####################################################################################
 
-data "aws_availability_zones" "available" {}
+data "aws_availability_zones" "available" {
+  # Pin zone identity so the AZ set stays fixed when AWS adds a new zone (CKV_AWS_394)
+  filter {
+    name   = "zone-name"
+    values = [for s in ["a", "b", "c"] : "${local.region}${s}"]
+  }
+}
 
 locals {
   region   = "us-west-2"
