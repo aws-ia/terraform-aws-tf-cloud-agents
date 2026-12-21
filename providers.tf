@@ -14,6 +14,6 @@ terraform {
   }
 
   provider_meta "aws" {
-    user_agent = ["AWS/1.0 aws-ia/tf-cloud-agents:0.0.2"]
+    user_agent = ["AWS/1.0 aws-ia/tf-cloud-agents:0.1.0"]
   }
 }
